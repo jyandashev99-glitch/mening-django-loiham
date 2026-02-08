@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row mb-5">
+    {% for xabar in news_list|slice:":3" %}
+    <div class="{% if forloop.first %}col-lg-6{% else %}col-lg-3{% endif %} col-md-12 mb-3">
+        <div class="card border-0 shadow-sm h-100" style="border-radius: 12px; overflow: hidden; transition: 0.3s;">
+            <div class="position-relative">
+                {% if xabar.image %}
+                    <img src="{{ xabar.image.url }}" class="card-img-top" style="height: {% if forloop.first %}380px{% else %}180px{% endif %}; object-fit: cover;">
+                {% else %}
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: {% if forloop.first %}380px{% else %}180px{% endif %};">
+                        <i class="fas fa-image fa-2x"></i>
+                    </div>
+                {% endif %}
+                <div class="position-absolute" style="top: 15px; left: 15px;">
+                    <span class="badge badge-primary px-3 py-2" style="background-color: #2d529d;">{{ xabar.category.name }}</span>
+                </div>
+            </div>
+            <div class="card-body bg-white">
+                <h5 class="font-weight-bold">
+                    <a href="{{ xabar.get_absolute_url }}" class="text-dark text-decoration-none">
+                        {{ xabar.title|truncatewords:10 }}
+                    </a>
+                </h5>
+                {% if forloop.first %}
+                <p class="text-muted small d-none d-md-block">{{ xabar.body|truncatewords:20 }}</p>
+                {% endif %}
+                <div class="text-muted small mt-2"><i class="far fa-clock"></i> {{ xabar.publish_time|date:"H:i / d.m.Y" }}</div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="row">
+    <div class="col-lg-9 col-md-8">
+        {% for cat in categories %}
+            {% if cat.news.all %}
+            <div class="category-block mb-5">
+                <div class="d-flex align-items-center mb-3" style="border-bottom: 2px solid #2d529d;">
+                    <h4 class="font-weight-bold py-2 mb-0 px-3 text-white" style="background: #2d529d; border-radius: 5px 5px 0 0; font-size: 1.2rem;">
+                        {{ cat.name }}
+                    </h4>
+                    <a href="?category={{ cat.id }}" class="ml-auto text-primary small font-weight-bold text-uppercase">Barchasi →</a>
+                </div>
+                
+                <div class="row">
+                    {% for item in cat.news.all|slice:":4" %}
+                    <div class="col-md-6 mb-3">
+                        <div class="media align-items-center bg-white p-2 shadow-sm border" style="border-radius: 10px; height: 100px;">
+                            {% if item.image %}
+                                <img src="{{ item.image.url }}" class="mr-3" style="width: 110px; height: 85px; object-fit: cover; border-radius: 6px;">
+                            {% else %}
+                                <div class="mr-3 bg-light d-flex align-items-center justify-content-center text-muted border" style="width: 110px; height: 85px; border-radius: 6px;">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                            {% endif %}
+                            <div class="media-body overflow-hidden">
+                                <h6 class="mt-0 font-weight-bold mb-1" style="font-size: 0.95rem; line-height: 1.3;">
+                                    <a href="{{ item.get_absolute_url }}" class="text-dark text-decoration-none">{{ item.title|truncatewords:7 }}</a>
+                                </h6>
+                                <small class="text-muted"><i class="far fa-clock mr-1"></i>{{ item.publish_time|date:"H:i" }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="col-lg-3 col-md-4">
+        <div class="bg-white p-3 shadow-sm sticky-top border" style="top: 90px; border-radius: 12px;">
+            <h5 class="font-weight-bold mb-4 border-bottom pb-2" style="color: #2d529d;">
+                <i class="fas fa-bolt text-warning mr-2"></i>SO'NGGI XABARLAR
+            </h5>
+            <div class="latest-feed">
+                {% for latest in news_list|slice:":10" %}
+                <div class="mb-3 pb-2 border-bottom">
+                    <small class="text-primary font-weight-bold d-block mb-1">{{ latest.publish_time|date:"H:i" }}</small>
+                    <a href="{{ latest.get_absolute_url }}" class="text-dark small font-weight-bold d-block" style="line-height: 1.4; transition: 0.2s;">
+                        {{ latest.title }}
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+            <a href="#" class="btn btn-outline-primary btn-sm btn-block mt-3 rounded-pill">Barcha yangiliklar</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
+    .latest-feed a:hover { color: #2d529d !important; text-decoration: none; }
+</style>
+{% endblock %}

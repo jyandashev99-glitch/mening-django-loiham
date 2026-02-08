@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <div class="card border-0 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+            <div class="row no-gutters">
+                <div class="col-md-7 p-5 bg-white">
+                    <h2 class="font-weight-bold mb-4" style="color: #333;">Biz bilan bog'laning</h2>
+                    <p class="text-muted mb-4">Savollaringiz yoki takliflaringiz bormi? Quyidagi formani to'ldiring, biz sizga tez orada javob beramiz.</p>
+
+                    <form action="#" method="POST">
+                        {% csrf_token %}
+                        <div class="form-group mb-3">
+                            <label class="small font-weight-bold text-uppercase">To'liq ismingiz</label>
+                            <input type="text" class="form-control bg-light border-0 py-4" placeholder="Masalan: Ali Valiyev" style="border-radius: 10px;">
+                        </div>
+                        <div class="form-group mb-3">
+                            <label class="small font-weight-bold text-uppercase">Email manzilingiz</label>
+                            <input type="email" class="form-control bg-light border-0 py-4" placeholder="example@mail.com" style="border-radius: 10px;">
+                        </div>
+                        <div class="form-group mb-4">
+                            <label class="small font-weight-bold text-uppercase">Xabaringiz</label>
+                            <textarea class="form-control bg-light border-0" rows="4" placeholder="Bu yerga yozing..." style="border-radius: 10px;"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-danger btn-block py-3 font-weight-bold shadow-sm" style="border-radius: 10px; letter-spacing: 1px;">
+                            XABARNI YU2BORISH
+                        </button>
+                    </form>
+                </div>
+
+                <div class="col-md-5 p-5 text-white d-flex flex-column justify-content-center" style="background: linear-gradient(135deg, #dc3545 0%, #a71d2a 100%);">
+                    <h3 class="font-weight-bold mb-4">Bog'lanish uchun</h3>
+
+                    <div class="d-flex mb-4">
+                        <div class="mr-3"><i class="fas fa-map-marker-alt fa-lg"></i></div>
+                        <p class="mb-0">Toshkent shahri, Yunusobod tumani, Amir Temur ko'chasi 108-uy.</p>
+                    </div>
+
+                    <div class="d-flex mb-4">
+                        <div class="mr-3"><i class="fas fa-phone-alt fa-lg"></i></div>
+                        <p class="mb-0">+998 (90) 123-45-67<br>+998 (71) 234-56-78</p>
+                    </div>
+
+                    <div class="d-flex mb-5">
+                        <div class="mr-3"><i class="fas fa-envelope fa-lg"></i></div>
+                        <p class="mb-0">info@news.uz<br>support@news.uz</p>
+                    </div>
+
+                    <h5 class="font-weight-bold mb-3">Bizni kuzatib boring</h5>
+                    <div class="d-flex">
+                        <a href="#" class="text-white mr-4"><i class="fab fa-facebook-f fa-2x"></i></a>
+                        <a href="#" class="text-white mr-4"><i class="fab fa-telegram-plane fa-2x"></i></a>
+                        <a href="#" class="text-white mr-4"><i class="fab fa-instagram fa-2x"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-youtube fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 shadow-sm rounded overflow-hidden" style="height: 300px;">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m13!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38ae8b0cc52cd3f9%3A0x469141aebd1f75f!2sTashkent%20TV%20Tower!5e0!3m2!1sen!2suz!4v1700000000000!5m2!1sen!2suz" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+</div>
+{% endblock %}
